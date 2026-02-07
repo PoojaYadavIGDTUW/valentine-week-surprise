@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Week 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+  scroll-snap-type:y mandatory;
+  overflow-x:hidden;
+}
+
+/* Sections */
+section{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  scroll-snap-align:start;
+  text-align:center;
+  color:#fff;
+}
+
+/* Backgrounds */
+.welcome{background:linear-gradient(to bottom,#ffafbd,#ffc3a0);}
+.rose{background:linear-gradient(to bottom,#fbc2eb,#a6c1ee);}
+.propose{background:linear-gradient(to bottom,#ffecd2,#fcb69f);}
+.chocolate{background:linear-gradient(to bottom,#d4a5a5,#f8cdda);}
+.teddy{background:linear-gradient(to bottom,#fda085,#f6d365);}
+.promise{background:linear-gradient(to bottom,#a1c4fd,#c2e9fb);}
+.hug{background:linear-gradient(to bottom,#fccb90,#d57eeb);}
+.kiss{background:linear-gradient(to bottom,#ff9a9e,#fecfef);}
+.valentine{background:linear-gradient(to bottom,#ff9a9e,#ffdde1);}
+
+/* Love Card */
+.loveCard{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  border:2px solid rgba(255,255,255,0.3);
+  padding:40px 50px;
+  border-radius:28px;
+  max-width:700px;
+  color:#fff;
+  box-shadow:0 25px 70px rgba(0,0,0,0.45), inset 0 0 30px rgba(255,255,255,0.25);
+  transition:0.4s;
+}
+.loveCard:hover{
+  transform:translateY(-12px) scale(1.03);
+  box-shadow:0 35px 90px rgba(255,105,180,0.55), inset 0 0 40px rgba(255,255,255,0.35);
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;
+  margin-bottom:1rem;
+  text-shadow:0 0 25px #ff69b4;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:12px;
+  background:#fff;
+  color:#ff69b4;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Modal */
+#modal{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex; justify-content:center; align-items:center;
+  z-index:9999;
+}
+#modalContent{
+  background:#fff;
+  color:#ff69b4;
+  padding:40px;
+  border-radius:20px;
+  font-family:'Great Vibes',cursive;
+  text-align:center;
+}
+#modalContent h2{font-size:3rem;margin-bottom:20px;}
+.noMessage{
+  position:fixed;
+  color:#fff;
+  font-weight:bold;
+  text-shadow:0 0 10px #ff69b4;
+  animation:fade 1.5s forwards;
+}
+@keyframes fade{
+  to{opacity:0; transform:translateY(-40px);}
+}
+
+/* Popup Love Box */
+.loveBox{
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  padding:35px 45px;
+  border-radius:24px;
+  color:#fff;
+  font-size:28px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(255,105,180,0.45);
+  z-index:9998;
+  animation:pop 0.4s ease;
+}
+@keyframes pop{from{scale:0.8;} to{scale:1;}}
+
+/* Hearts */
+@keyframes hearts{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Modal -->
+<div id="modal">
+  <div id="modalContent">
+    <h2>Will you be mine? 💖</h2>
+    <button onclick="startJourney()">Yes 💖</button>
+    <button class="no">No ❌</button>
+  </div>
+</div>
+
+<!-- Sections -->
+<section class="welcome">
+  <div class="loveCard">
+    <h1>Welcome to Valentine's week💖</h1>
+    <p>Scroll to start our Valentine journey</p>
+  </div>
+</section>
+
+<section class="rose">
+  <div class="loveCard">
+    <h1>Rose Day 🌹</h1>
+    <p>You are the most beautiful flower in my life.</p>
+    <button onclick="showLove('🌹 You are the most beautiful part of my world.')">Open</button>
+  </div>
+</section>
+
+<section class="propose">
+  <div class="loveCard">
+    <h1>Propose Day 💍</h1>
+    <p>I found my forever in you.</p>
+    <button onclick="showLove('💍 Will you stay with me forever?')">Open</button>
+  </div>
+</section>
+
+<section class="chocolate">
+  <div class="loveCard">
+    <h1>Chocolate Day 🍫</h1>
+    <p>Life is sweeter because of you.</p>
+    <button onclick="showLove('🍫 Your smile is my favorite sweetness.')">Open</button>
+  </div>
+</section>
+
+<section class="teddy">
+  <div class="loveCard">
+    <h1>Teddy Day 🧸</h1>
+    <p>I wish I could hug you right now.</p>
+    <button onclick="showLove('🧸 Sending you the warmest hug!')">Open</button>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="loveCard">
+    <h1>Promise Day 💎</h1>
+    <p>I promise to stay, no matter what.</p>
+    <button onclick="showLove('💖 I promise to always be there for you.')">Open</button>
+  </div>
+</section>
+
+<section class="hug">
+  <div class="loveCard">
+    <h1>Hug Day 🤗</h1>
+    <p>You deserve the warmest hug.</p>
+    <button onclick="showLove('🤗 A hug filled with all my love.')">Open</button>
+  </div>
+</section>
+
+<section class="kiss">
+  <div class="loveCard">
+    <h1>Kiss Day 💋</h1>
+    <p>A little kiss filled with big love.</p>
+    <button onclick="showLove('💋 A flying kiss just for you.')">Open</button>
+  </div>
+</section>
+
+<section class="valentine">
+  <div class="loveCard">
+    <h1>Valentine's Day 💖</h1>
+    <p>Every day with you is Valentine’s Day.</p>
+    <button onclick="showLove('💖 Happy Valentine’s Day, my love!')">Celebrate</button>
+  </div>
+</section>
+
+<script>
+function startJourney(){
+  document.getElementById('modal').style.display='none';
+}
+
+const noBtn=document.querySelector('.no');
+noBtn.addEventListener('mouseenter',()=>{
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`;
+  const msg=document.createElement('div');
+  msg.className='noMessage';
+  msg.innerText='Please say yes 💖';
+  msg.style.top=noBtn.getBoundingClientRect().top+'px';
+  msg.style.left=noBtn.getBoundingClientRect().left+'px';
+  document.body.appendChild(msg);
+  setTimeout(()=>msg.remove(),1500);
+});
+
+function showLove(message){
+  const box=document.createElement('div');
+  box.className='loveBox';
+  box.innerText=message;
+  document.body.appendChild(box);
+
+  for(let i=0;i<25;i++){
+    const heart=document.createElement('div');
+    heart.innerHTML='💖';
+    heart.style.position='fixed';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.top='100vh';
+    heart.style.fontSize=(20+Math.random()*25)+'px';
+    heart.style.animation='hearts 3s linear forwards';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+
+  setTimeout(()=>box.remove(),3000);
+}
+</script>
+
+</body>
+</html>
